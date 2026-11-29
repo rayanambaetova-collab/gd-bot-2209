@@ -14,9 +14,7 @@ PlayerPhysicsSnapshot BotMechanics::capturePlayerPhysics(PlayerObject* player, u
     snap.y = pos.y;
     snap.xVel = player->m_playerSpeed;
     snap.yVel = player->m_yVelocity;
-    snap.yAccel = player->m_yAccel;
     snap.onGround = player->m_isOnGround;
-    snap.isHolding = player->m_isHolding;
     snap.isShip = player->m_isShip;
     snap.isBird = player->m_isBird;
     snap.isDart = player->m_isDart;
@@ -33,9 +31,7 @@ void BotMechanics::applyPlayerPhysics(PlayerObject* player, const PlayerPhysicsS
     player->setPosition({ snap.x, snap.y });
     player->m_playerSpeed = static_cast<float>(snap.xVel);
     player->m_yVelocity = snap.yVel;
-    player->m_yAccel = snap.yAccel;
     player->m_isOnGround = snap.onGround;
-    player->m_isHolding = snap.isHolding;
     player->m_isUpsideDown = snap.isUpsideDown;
 }
 
