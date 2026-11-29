@@ -1,0 +1,24 @@
+name: Build Geode Mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: gd-bot-2209
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Geode CLI
+        uses: geode-sdk/setup-geode@v2
+      - name: Build
+        run: geode build
+      - name: Upload .geode artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gd-bot-2209-windows
+          path: gd-bot-2209/build/*.geode
