@@ -14,7 +14,7 @@ protected:
     cocos2d::CCLabelBMFont* m_clickFramesLabel = nullptr;
     cocos2d::CCLabelBMFont* m_renderStatusLabel = nullptr;
 
-    bool setup() override;
+    bool init(float width, float height);
     void switchTab(MenuTab tab);
     void rebuildTabContent();
     void syncControlsState();
