@@ -1,8 +1,9 @@
 #pragma once
 #include <Geode/Geode.hpp>
+#include <Geode/ui/Popup.hpp>
 #include "ModState.hpp"
 
-class ModMenuPopup : public geode::Popup<> {
+class ModMenuPopup : public geode::Popup {
 protected:
     MenuTab m_activeTab = MenuTab::PhysicsTPS;
     cocos2d::CCLayer* m_contentLayer = nullptr;
