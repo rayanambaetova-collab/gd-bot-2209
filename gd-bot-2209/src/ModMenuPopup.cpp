@@ -8,7 +8,7 @@ using namespace geode::prelude;
 
 ModMenuPopup* ModMenuPopup::create() {
     auto ret = new ModMenuPopup();
-    if (ret && ret->initAnchored(440.f, 290.f, "GJ_square01.png")) {
+    if (ret && ret->init(440.f, 290.f)) {
         ret->autorelease();
         return ret;
     }
@@ -16,7 +16,11 @@ ModMenuPopup* ModMenuPopup::create() {
     return nullptr;
 }
 
-bool ModMenuPopup::setup() {
+bool ModMenuPopup::init(float width, float height) {
+    if (!Popup::init(width, height)) {
+        return false;
+    }
+
     this->setTitle("GD Bot & Renderer v6");
 
     auto winSize = m_mainLayer->getContentSize();
@@ -120,7 +124,6 @@ void ModMenuPopup::syncControlsState() {
 }
 
 void ModMenuPopup::buildPhysicsTab() {
-    auto& state = ModState::get();
     auto menu = CCMenu::create();
     menu->setPosition({ 0.f, 0.f });
     m_contentLayer->addChild(menu);
