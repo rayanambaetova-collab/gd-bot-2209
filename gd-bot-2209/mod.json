@@ -1,0 +1,18 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.209",
+		"mac": "2.209",
+		"android": "2.209"
+	},
+	"version": "v1.0.0",
+	"id": "custom.gd_bot_v6",
+	"name": "GD Bot & Fast Renderer (Geode v6)",
+	"developer": "CustomDev",
+	"description": "Bot, TPS, Velocity Unrounding, 2.1 Physics, Straight Fly, Noclip and FFmpeg renderer for Geode v6.",
+	"resources": {
+		"files": [
+			"resources/ffmpeg/*"
+		]
+	}
+}
