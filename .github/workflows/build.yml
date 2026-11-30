@@ -11,10 +11,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Checkout working Geode bindings
+      - name: Prepare patched Geode bindings
+        shell: pwsh
         run: |
-          git clone --depth 5 https://github.com/geode-sdk/bindings.git D:/bindings-fixed
-          git -C D:/bindings-fixed checkout HEAD~1
+          git clone --depth 1 https://github.com/geode-sdk/bindings.git D:/bindings-fixed
+          $target = "D:/bindings-fixed/bindings/2.2091/inline/LevelSettingsLayer.cpp"
+          $content = Get-Content -Path $target -Raw
+          $patched = $content -replace 'void LevelSettingsLayer::create\(', 'LevelSettingsLayer* LevelSettingsLayer::create('
+          Set-Content -Path $target -Value $patched -NoNewline
 
       - name: Build Geode mod
         id: build
@@ -29,4 +33,3 @@ jobs:
         with:
           name: gd-bot-2209-windows
           path: ${{ steps.build.outputs.build-output }}
-          
