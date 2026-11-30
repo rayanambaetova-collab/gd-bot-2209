@@ -10,13 +10,23 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Checkout working Geode bindings
+        run: |
+          git clone --depth 5 https://github.com/geode-sdk/bindings.git D:/bindings-fixed
+          git -C D:/bindings-fixed checkout HEAD~1
+
       - name: Build Geode mod
         id: build
         uses: geode-sdk/build-geode-mod@main
+        env:
+          GEODE_BINDINGS_REPO_PATH: D:/bindings-fixed
         with:
           path: gd-bot-2209
+
       - name: Upload .geode artifact
         uses: actions/upload-artifact@v4
         with:
           name: gd-bot-2209-windows
           path: ${{ steps.build.outputs.build-output }}
+          
