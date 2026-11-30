@@ -1,18 +1,17 @@
 #include <Geode/Geode.hpp>
-#include <Geode/modify/AppDelegate.hpp>
+#include <Geode/modify/CCKeyboardDispatcher.hpp>
 #include "ModMenuPopup.hpp"
 
 using namespace geode::prelude;
 
-class $modify(BotKeybindAppDelegate, AppDelegate) {
-    void keyDown(cocos2d::enumKeyCodes key) {
-        if (key == cocos2d::KEY_F2) {
+class $modify(BotKeyboardDispatcher, CCKeyboardDispatcher) {
+    bool dispatchKeyboardMSG(cocos2d::enumKeyCodes key, bool down, bool isKeyRepeat, double timestamp) {
+        if (down && !isKeyRepeat && key == cocos2d::KEY_F2) {
             auto scene = CCDirector::sharedDirector()->getRunningScene();
             bool alreadyOpen = false;
 
-            if (scene && scene->getChildrenCount() > 0) {
-                CCObject* obj = nullptr;
-                CCARRAY_FOREACH(scene->getChildren(), obj) {
+            if (scene) {
+                for (auto obj : scene->getChildrenExt()) {
                     if (dynamic_cast<ModMenuPopup*>(obj)) {
                         alreadyOpen = true;
                         break;
@@ -25,9 +24,9 @@ class $modify(BotKeybindAppDelegate, AppDelegate) {
                     popup->show();
                 }
             }
-            return;
+            return true;
         }
 
-        AppDelegate::keyDown(key);
+        return CCKeyboardDispatcher::dispatchKeyboardMSG(key, down, isKeyRepeat, timestamp);
     }
 };
